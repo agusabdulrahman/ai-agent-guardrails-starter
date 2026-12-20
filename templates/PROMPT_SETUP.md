@@ -1,31 +1,31 @@
-# Prompt Setup Guardrails untuk Repo Existing
+# Guardrails Setup Prompt for an Existing Repo
 
-Copy-paste prompt di bawah ini ke AI coding agent Anda (Claude Code CLI, Copilot CLI, OpenCode, dll.) di root folder proyek yang sudah ada.
+Copy-paste the prompt below into your AI coding agent (Claude Code CLI, Copilot CLI, OpenCode, etc.) at the root of an existing project.
 
 ```text
-Audit repositori ini dan siapkan lingkungan kerja yang ramah AI agent (deterministic guardrails & verification) tanpa mengubah behavior atau logika bisnis yang sedang berjalan.
+Audit this repository and set up an AI-agent-friendly working environment (deterministic guardrails & verification) without changing any existing behavior or business logic.
 
-Lakukan secara berurutan:
+Work through these steps in order:
 
-1. Identifikasi tech stack, struktur folder saat ini, linter/type-checker yang sudah terpasang, dan perintah test/build.
+1. Identify the tech stack, the current folder structure, the linters/type-checkers already installed, and the test/build commands.
 
-2. Terapkan/perketat konfigurasi lint & type check yang sesuai stack:
-   - Python/FastAPI: gunakan Ruff di `pyproject.toml` (aktifkan E, F, I, B, UP, ANN, T20, BLE, ASYNC, PGH004, RUF100), mypy `strict = true`, dan buat `.importlinter` jika sudah ada pemisahan api/services/repositories.
-   - Next.js/TypeScript: perketat `eslint.config.mjs` (larang `any`, `@ts-ignore`, `eslint-disable` yang tidak terpakai, `no-warning-comments` untuk hack/workaround, dan `no-restricted-imports` untuk mencegah modul server/admin bocor ke Client Component).
-   - Flutter/Dart: perketat `analysis_options.yaml` (`strict-casts`, `strict-inference`, `strict-raw-types`, error untuk `avoid_print` & `use_build_context_synchronously`, serta rule `always_declare_return_types`, `prefer_const_constructors`, `cancel_subscriptions`).
+2. Apply or tighten the lint & type-check configuration for the stack:
+   - Python/FastAPI: use Ruff in `pyproject.toml` (enable E, F, I, B, UP, ANN, T20, BLE, ASYNC, PGH004, RUF100), mypy `strict = true`, and create `.importlinter` if the code is already split into api/services/repositories.
+   - Next.js/TypeScript: tighten `eslint.config.mjs` (ban `any`, `@ts-ignore`, unused `eslint-disable`, `no-warning-comments` for hack/workaround, and `no-restricted-imports` to keep server/admin modules out of Client Components).
+   - Flutter/Dart: tighten `analysis_options.yaml` (`strict-casts`, `strict-inference`, `strict-raw-types`, errors for `avoid_print` & `use_build_context_synchronously`, plus the rules `always_declare_return_types`, `prefer_const_constructors`, `cancel_subscriptions`).
 
-3. Aturan penting saat memperbaiki error lint yang muncul di kode lama:
-   - Jangan menambahkan komentar `eslint-disable`, `# noqa`, `@ts-ignore`, atau `// ignore:` untuk membungkam error.
-   - Jika error terlalu banyak di kode lama, buat baseline/daftar file legacy sementara yang akan dibersihkan bertahap, atau perbaiki hanya file yang aman tanpa mengubah behavior.
-   - Gunakan pesan error yang jelas dan langsung mengarah ke pola/helper pengganti.
+3. Important rules when fixing lint errors that show up in existing code:
+   - Do not add `eslint-disable`, `# noqa`, `@ts-ignore`, or `// ignore:` comments to silence errors.
+   - If existing code has too many errors, create a temporary baseline/list of legacy files to clean up gradually, or fix only the files that are safe to fix without changing behavior.
+   - Use clear error messages that point directly to the replacement pattern/helper.
 
-4. Buat file `FEATURE_MAP.md` di root yang memetakan fitur utama aplikasi dari sudut pandang pengguna. Untuk tiap fitur tulis: lokasi (route/layar), cara mencoba, hasil yang diharapkan, dan penanda (`data-testid`/`Key`/selector). Sertakan cara menjalankan aplikasi dan alur kritis yang tidak boleh rusak.
+4. Create a `FEATURE_MAP.md` at the root that maps the app's main features from the user's point of view. For each feature write: location (route/screen), how to try it, expected result, and a marker (`data-testid`/`Key`/selector). Include how to run the app and the critical flows that must never break.
 
-5. Salin `scripts/check-suppressions.sh` (menolak komentar suppression baru, kode lama tidak dicek) dan tambahkan satu perintah verifikasi tunggal (`make verify`, script `verify` di `package.json`, atau `verify.sh`) yang menjalankan: cek suppression + format check + lint + type check + test secara berurutan.
+5. Copy `scripts/check-suppressions.sh` (rejects new suppression comments; existing code is not checked) and add a single verification command (`make verify`, a `verify` script in `package.json`, or `verify.sh`) that runs, in order: suppression check + format check + lint + type check + tests.
 
-6. Buat `AGENTS.md` (dan/atau `CLAUDE.md`) di root berisi definisi "selesai" (verify hijau + runtime verification via `FEATURE_MAP.md`), larangan membungkam error atau melonggarkan konfigurasi guardrail, dan batas arsitektur proyek ini.
+6. Create `AGENTS.md` (and/or `CLAUDE.md`) at the root containing the definition of "done" (verify is green + runtime verification via `FEATURE_MAP.md`), the ban on silencing errors or loosening guardrail configuration, and this project's architecture boundaries.
 
-7. Tambahkan workflow CI (`.github/workflows/verify.yml`) yang menjalankan perintah verifikasi pada setiap pull request, `.github/pull_request_template.md` berisi checklist artefak verifikasi, dan `.github/CODEOWNERS` yang mewajibkan review manusia untuk setiap perubahan file konfigurasi guardrail.
+7. Add a CI workflow (`.github/workflows/verify.yml`) that runs the verification command on every pull request, a `.github/pull_request_template.md` containing the verification-artifact checklist, and a `.github/CODEOWNERS` that requires human review for every change to guardrail configuration files.
 
-8. Terakhir, jalankan perintah verifikasi tersebut, tampilkan ringkasan apa yang sudah diubah, daftar temuan anti-pattern di kode lama (tanpa mengubah behavior), dan rekomendasi refactor bertahap berikutnya.
+8. Finally, run the verification command and show a summary of what changed, a list of anti-patterns found in existing code (without changing behavior), and recommendations for the next incremental refactors.
 ```

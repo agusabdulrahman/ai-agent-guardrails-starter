@@ -1,20 +1,20 @@
 import { FlatCompat } from "@eslint/eslintrc";
 
-// import.meta.dirname butuh Node >= 20.11.
+// import.meta.dirname requires Node >= 20.11.
 const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
 
 export default [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 
-  // Aturan umum untuk semua file.
+  // Rules for all files.
   {
     linterOptions: {
-      // `eslint-disable` yang sudah tidak dibutuhkan dianggap error.
+      // An `eslint-disable` that is no longer needed is an error.
       reportUnusedDisableDirectives: "error",
     },
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
-      // Larang @ts-ignore / @ts-nocheck; @ts-expect-error wajib disertai alasan.
+      // Ban @ts-ignore / @ts-nocheck; @ts-expect-error must include a reason.
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": "allow-with-description", "ts-ignore": true, "ts-nocheck": true },
@@ -26,8 +26,8 @@ export default [
     },
   },
 
-  // Batas server/client: modul admin hanya boleh dipakai di lapisan server.
-  // Sesuaikan `ignores` dengan struktur folder proyek Anda.
+  // Server/client boundary: admin modules may only be used in the server layer.
+  // Adjust `ignores` to match your project folder structure.
   {
     files: ["**/*.{ts,tsx}"],
     ignores: ["actions/**", "app/api/**", "lib/server/**", "**/server-only/**", "**/*.server.ts"],
@@ -39,7 +39,7 @@ export default [
             {
               group: ["@/lib/supabase/admin", "**/server-only/**"],
               message:
-                "Jangan impor modul server/admin langsung di Client Component. Panggil melalui Server Action di '@/actions/*' atau Route Handler di '/api/*'.",
+                "Do not import server/admin modules directly in Client Components. Call them through a Server Action in '@/actions/*' or a Route Handler in '/api/*'.",
             },
           ],
         },

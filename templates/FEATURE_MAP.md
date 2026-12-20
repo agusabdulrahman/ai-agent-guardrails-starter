@@ -1,37 +1,37 @@
 # Feature Map
 
-> Peta fitur dari sudut pandang pengguna, supaya AI coding agent dan developer memakai kosakata yang sama saat *runtime verification*.
-> Isi tiap fitur dengan: **di mana** (route/layar), **cara mencoba** (langkah), **hasil yang diharapkan**, dan **penanda** (`data-testid` / `Key` / selector) agar agen tidak perlu menebak.
-> Contoh di bawah untuk aplikasi chat. Ganti dengan fitur aplikasi Anda.
+> A map of features from the user's point of view, so AI coding agents and developers share the same vocabulary during *runtime verification*.
+> For each feature fill in: **where** (route/screen), **how to try it** (steps), **expected result**, and a **marker** (`data-testid` / `Key` / selector) so the agent never has to guess.
+> The example below is for a chat app. Replace it with your app's features.
 
-## Cara Menjalankan Aplikasi
+## Running the App
 
-- Perintah: `npm run dev` / `uvicorn app.main:app --reload` / `flutter run`
+- Command: `npm run dev` / `uvicorn app.main:app --reload` / `flutter run`
 - URL / device: `http://localhost:3000`
-- Akun uji: `test@example.com` (password di `.env.example`, jangan commit kredensial asli)
+- Test account: `test@example.com` (password in `.env.example`; never commit real credentials)
 
-## Sidebar Kiri
+## Left Sidebar
 
-| Fitur | Lokasi | Cara mencoba | Hasil yang diharapkan | Penanda |
+| Feature | Location | How to try | Expected result | Marker |
 |---|---|---|---|---|
-| Daftar percakapan | `/` sidebar | Buka halaman utama | Riwayat chat tampil, terbaru di atas | `data-testid="chat-list"` |
-| Chat baru | `/` sidebar | Klik **New Chat** | Area utama kosong, URL berubah ke `/c/<id>` | `data-testid="new-chat"` |
-| Pencarian | `/` sidebar | Tekan `Cmd+K` / `Ctrl+K`, ketik kata kunci | Daftar terfilter sesuai kata kunci | `data-testid="search-input"` |
+| Conversation list | `/` sidebar | Open the home page | Chat history is shown, newest first | `data-testid="chat-list"` |
+| New chat | `/` sidebar | Click **New Chat** | Main area is empty, URL changes to `/c/<id>` | `data-testid="new-chat"` |
+| Search | `/` sidebar | Press `Cmd+K` / `Ctrl+K`, type a keyword | List is filtered by the keyword | `data-testid="search-input"` |
 
-## Area Utama
+## Main Area
 
-| Fitur | Lokasi | Cara mencoba | Hasil yang diharapkan | Penanda |
+| Feature | Location | How to try | Expected result | Marker |
 |---|---|---|---|---|
-| Kirim pesan | `/c/<id>` | Ketik teks, tekan `Enter` | Pesan muncul, indikator loading tampil lalu hilang | `data-testid="composer"` |
-| Baris baru | `/c/<id>` | `Shift+Enter` di input | Kursor pindah baris, pesan belum terkirim | `data-testid="composer"` |
+| Send message | `/c/<id>` | Type text, press `Enter` | Message appears, loading indicator shows then disappears | `data-testid="composer"` |
+| New line | `/c/<id>` | `Shift+Enter` in the input | Cursor moves to a new line, message is not sent | `data-testid="composer"` |
 
-## Alur Kritis (wajib dicek bila tersentuh)
+## Critical Flows (must be checked when touched)
 
-1. **Login → kirim pesan pertama → muat ulang halaman → pesan masih ada.**
-2. _Tambahkan alur lain yang tidak boleh rusak._
+1. **Log in → send first message → reload the page → message is still there.**
+2. _Add other flows that must never break._
 
-## Sinyal Error yang Harus Dicek
+## Error Signals to Check
 
-- Console browser: tidak ada error merah.
-- Log server/terminal: tidak ada stack trace.
-- Tab network: tidak ada request 4xx/5xx yang tidak diharapkan.
+- Browser console: no red errors.
+- Server/terminal logs: no stack traces.
+- Network tab: no unexpected 4xx/5xx requests.

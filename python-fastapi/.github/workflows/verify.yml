@@ -11,12 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # dibutuhkan check-suppressions.sh untuk membandingkan dengan main
+          fetch-depth: 0 # check-suppressions.sh needs history to diff against main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      # Sesuaikan dengan cara proyek Anda memasang dependensi.
+      # Adjust to how your project installs its dependencies.
       - run: pip install -e . ruff import-linter mypy pytest
       - run: make verify
         env:

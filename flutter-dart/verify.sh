@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Satu perintah verifikasi untuk proyek Flutter/Dart.
+# Single verification command for Flutter/Dart projects.
 set -euo pipefail
 
 bash scripts/check-suppressions.sh

@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # dibutuhkan check-suppressions.sh untuk membandingkan dengan main
+          fetch-depth: 0 # check-suppressions.sh needs history to diff against main
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

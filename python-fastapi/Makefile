@@ -16,5 +16,5 @@ typecheck:
 test:
 	pytest
 
-# Satu pintu verifikasi. Urutan: yang paling cepat gagal duluan.
+# Single verification gate. Order: fastest-failing checks first.
 verify: guardrails format-check lint typecheck test

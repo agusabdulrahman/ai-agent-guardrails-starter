@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Tolak komentar yang membungkam linter/type-checker pada kode BARU.
-# Kode lama tidak ikut dicek, jadi aman dipasang di repo existing.
+# Reject comments that silence the linter/type-checker in NEW code.
+# Existing code is not checked, so it is safe to add to an existing repo.
 #
-# Basis pembanding: $GUARDRAIL_BASE, atau merge-base dengan origin/main / origin/master / main / master.
+# Comparison base: $GUARDRAIL_BASE, or the merge-base with origin/main / origin/master / main / master.
 set -euo pipefail
 
 PATTERN='#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|#[[:space:]]*pyright:[[:space:]]*ignore|eslint-disable|@ts-ignore|@ts-nocheck|//[[:space:]]*ignore(_for_file)?:'
@@ -19,14 +19,14 @@ if [ -z "$base" ]; then
 fi
 base="${base:-HEAD}"
 
-# Baris yang ditambahkan (commit + working tree) dibanding basis.
+# Lines added (commits + working tree) relative to the base.
 hits="$(git diff --unified=0 --no-color "$base" -- . "${EXCLUDES[@]}" | awk -v pat="$PATTERN" '
   /^\+\+\+ b\// { file = substr($0, 7); next }
   /^@@/ { split($3, a, ","); line = substr(a[1], 2) + 0; next }
   /^\+/ { if ($0 ~ pat) print file ":" line ": " substr($0, 2); line++ }
 ')"
 
-# File baru yang belum di-track git.
+# New files not yet tracked by git.
 while IFS= read -r -d '' f; do
   if found="$(grep -nE "$PATTERN" -- "$f")"; then
     hits+=$'\n'"$(printf '%s\n' "$found" | sed "s|^|$f:|")"
@@ -35,11 +35,11 @@ done < <(git ls-files -z --others --exclude-standard -- . "${EXCLUDES[@]}")
 
 hits="$(printf '%s' "$hits" | sed '/^$/d')"
 if [ -n "$hits" ]; then
-  echo "✗ Ditemukan komentar suppression baru (dibanding ${base:0:12}):"
+  echo "✗ New suppression comments found (compared to ${base:0:12}):"
   echo "$hits"
   echo
-  echo "Perbaiki akar masalahnya, jangan bungkam error. Jika memang tidak bisa dihindari,"
-  echo "minta persetujuan reviewer manusia dan catat alasannya di deskripsi PR."
+  echo "Fix the root cause instead of silencing the error. If it truly cannot be avoided,"
+  echo "get approval from a human reviewer and explain why in the PR description."
   exit 1
 fi
-echo "✓ Tidak ada komentar suppression baru."
+echo "✓ No new suppression comments."

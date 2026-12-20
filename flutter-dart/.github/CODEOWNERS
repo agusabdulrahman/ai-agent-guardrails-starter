@@ -1,10 +1,10 @@
-# Perubahan pada file guardrail wajib di-review pemilik repo.
-# Ganti @pemilik-repo dengan username GitHub Anda atau tim (mis. @org/tim-platform).
-# Hanya mengunci jika branch protection "Require review from Code Owners" aktif (lihat README).
+# Changes to guardrail files require review from the repo owner.
+# Replace @repo-owner with your GitHub username or team (e.g. @org/platform-team).
+# Only enforced when branch protection "Require review from Code Owners" is enabled (see README).
 
-/analysis_options.yaml     @pemilik-repo
-/verify.sh                 @pemilik-repo
-/scripts/                  @pemilik-repo
-/.github/                  @pemilik-repo
-/AGENTS.md                 @pemilik-repo
-/CLAUDE.md                 @pemilik-repo
+/analysis_options.yaml     @repo-owner
+/verify.sh                 @repo-owner
+/scripts/                  @repo-owner
+/.github/                  @repo-owner
+/AGENTS.md                 @repo-owner
+/CLAUDE.md                 @repo-owner

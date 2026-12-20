@@ -1,22 +1,22 @@
-# Checklist Verifikasi PR AI Agent
+# AI Agent PR Verification Checklist
 
-> Bisa disalin ke `.github/pull_request_template.md` agar muncul otomatis di setiap PR.
-> Tujuannya: reviewer menilai **artefak verifikasi**, bukan membaca kode baris demi baris.
+> Can be copied to `.github/pull_request_template.md` so it appears automatically on every PR.
+> Goal: reviewers assess **verification artifacts** instead of reading code line by line.
 
-## Deterministik (Wajib)
-- [ ] `verify` hijau di CI (lint, format, type check, test, cek suppression)
-- [ ] Tidak ada komentar suppression baru (`# noqa`, `# type: ignore`, `eslint-disable`, `@ts-ignore`, `// ignore:`)
-- [ ] Konfigurasi guardrail tidak diubah, atau perubahannya disetujui manusia dan dijelaskan di bawah
-- [ ] Test baru mencakup kasus normal dan edge case utama; tidak ada test yang dihapus atau di-skip
+## Deterministic (Required)
+- [ ] `verify` is green in CI (lint, format, type check, tests, suppression check)
+- [ ] No new suppression comments (`# noqa`, `# type: ignore`, `eslint-disable`, `@ts-ignore`, `// ignore:`)
+- [ ] Guardrail configuration is unchanged, or the change was approved by a human and is explained below
+- [ ] New tests cover the normal case and main edge cases; no tests were deleted or skipped
 
 ## Runtime Verification
-- [ ] Alur di `FEATURE_MAP.md` yang tersentuh sudah dicoba langsung: _sebutkan fiturnya_
-- [ ] Tidak ada error di console browser, log server, maupun request network
+- [ ] Affected flows in `FEATURE_MAP.md` were tried in the running app: _list the features_
+- [ ] No errors in the browser console, server logs, or network requests
 
-## Artefak Review
-- [ ] Screenshot atau video pendek (untuk perubahan UI)
-- [ ] Diagram state / alur (jika logika atau transisi state kompleks)
-- [ ] Ringkasan: apa yang berubah, kenapa, dan risiko yang diketahui
+## Review Artifacts
+- [ ] Screenshot or short video (for UI changes)
+- [ ] State / flow diagram (if the logic or state transitions are complex)
+- [ ] Summary: what changed, why, and known risks
 
-## Catatan untuk Reviewer
-<!-- Perubahan konfigurasi guardrail, keputusan desain, atau hal yang perlu dicek manual. -->
+## Notes for the Reviewer
+<!-- Guardrail config changes, design decisions, or anything that needs manual checking. -->

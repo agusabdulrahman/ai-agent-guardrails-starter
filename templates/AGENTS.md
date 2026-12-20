@@ -1,33 +1,33 @@
-# Aturan Kerja untuk AI Coding Agent
+# Working Rules for AI Coding Agents
 
-> Salin ke root proyek sebagai `AGENTS.md` (dan/atau `CLAUDE.md`). File ini dibaca agen di awal setiap sesi.
+> Copy to the project root as `AGENTS.md` (and/or `CLAUDE.md`). Agents read this file at the start of every session.
 
-## Definisi "Selesai"
+## Definition of "Done"
 
-Pekerjaan **belum selesai** sampai semua poin ini terpenuhi:
+Work is **not done** until all of the following are true:
 
-1. Perintah verifikasi tunggal **hijau**:
+1. The single verification command is **green**:
    - Python/FastAPI: `make verify`
    - Next.js/TS: `npm run verify`
    - Flutter/Dart: `./verify.sh`
-2. Perubahan yang terlihat pengguna sudah dicoba langsung di aplikasi yang berjalan, mengikuti alur di `FEATURE_MAP.md`.
-3. Ringkasan akhir memuat artefak sesuai `PR_CHECKLIST.md` (output `verify`, log/screenshot runtime, diagram alur bila perlu).
+2. User-visible changes have been tried in the running app, following the flows in `FEATURE_MAP.md`.
+3. The final summary includes the artifacts listed in `PR_CHECKLIST.md` (`verify` output, runtime logs/screenshots, flow diagrams when needed).
 
-Jangan menyatakan selesai, berhasil, atau "seharusnya sudah jalan" tanpa menjalankan langkah di atas.
+Never claim work is done, working, or "should work now" without completing the steps above.
 
-## Dilarang
+## Forbidden
 
-- Membungkam error dengan `# noqa`, `# type: ignore`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck`, atau `// ignore:`. Perbaiki akar masalahnya. (`scripts/check-suppressions.sh` akan menggagalkan `verify`.)
-- Melonggarkan konfigurasi guardrail agar `verify` lolos: `pyproject.toml` (bagian ruff/mypy), `.importlinter`, `eslint.config.mjs`, `tsconfig.json`, `analysis_options.yaml`, `Makefile`/`verify.sh`, `scripts/`, dan workflow CI. Perubahan file ini butuh persetujuan manusia (dijaga oleh `.github/CODEOWNERS`).
-- Menghapus, melewati (`skip`), atau melemahkan test yang gagal.
-- Menulis komentar panjang yang membenarkan *workaround*. Jika solusi bersih tidak memungkinkan, berhenti dan jelaskan masalahnya.
+- Silencing errors with `# noqa`, `# type: ignore`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck`, or `// ignore:`. Fix the root cause. (`scripts/check-suppressions.sh` fails `verify`.)
+- Loosening guardrail configuration to make `verify` pass: `pyproject.toml` (ruff/mypy sections), `.importlinter`, `eslint.config.mjs`, `tsconfig.json`, `analysis_options.yaml`, `Makefile`/`verify.sh`, `scripts/`, and CI workflows. Changes to these files need human approval (enforced by `.github/CODEOWNERS`).
+- Deleting, skipping, or weakening failing tests.
+- Writing long comments that justify a *workaround*. If a clean solution is not possible, stop and explain the problem.
 
-## Batas Arsitektur
+## Architecture Boundaries
 
-- Python: `api` → `services` → `repositories` (satu arah, dicek `lint-imports`).
-- Next.js: modul server/admin hanya diimpor dari Server Action (`actions/`) atau Route Handler (`app/api/`).
-- Sesuaikan bagian ini dengan struktur proyek Anda.
+- Python: `api` → `services` → `repositories` (one direction, checked by `lint-imports`).
+- Next.js: server/admin modules are imported only from Server Actions (`actions/`) or Route Handlers (`app/api/`).
+- Adjust this section to match your project structure.
 
-## Jika Buntu
+## When Stuck
 
-Setelah dua kali gagal memperbaiki error yang sama, berhenti. Laporkan error, apa yang sudah dicoba, dan dugaan penyebabnya, lalu minta arahan.
+After two failed attempts at fixing the same error, stop. Report the error, what you tried, and your best guess at the cause, then ask for direction.
