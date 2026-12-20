@@ -13,6 +13,8 @@ select = [
     "T20",   # larang print() di production code (pakai logger)
     "BLE",   # larang blind except (except Exception:)
     "ASYNC", # cegah blocking call di dalam async def
+    "PGH004", # larang `# noqa` tanpa kode rule spesifik
+    "RUF100", # `# noqa` yang tidak lagi dibutuhkan dianggap error
 ]
 
 [tool.ruff.lint.flake8-annotations]
@@ -21,3 +23,15 @@ suppress-dummy-args = true
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN", "T20"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+# Dependensi dev yang dibutuhkan `make verify`:
+#   pip install ruff import-linter mypy pytest

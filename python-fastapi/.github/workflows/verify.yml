@@ -1,0 +1,23 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # dibutuhkan check-suppressions.sh untuk membandingkan dengan main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      # Sesuaikan dengan cara proyek Anda memasang dependensi.
+      - run: pip install -e . ruff import-linter mypy pytest
+      - run: make verify
+        env:
+          GUARDRAIL_BASE: ${{ github.event.pull_request.base.sha || 'HEAD~1' }}

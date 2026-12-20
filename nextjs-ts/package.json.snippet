@@ -1,8 +1,9 @@
 {
   "scripts": {
-    "lint": "eslint .",
+    "guardrails": "bash scripts/check-suppressions.sh",
+    "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "verify": "npm run lint && npm run typecheck && npm run test"
+    "verify": "npm run guardrails && npm run lint && npm run typecheck && npm run test"
   }
 }
