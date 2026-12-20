@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "scripts": {
+    "guardrails": "bash scripts/check-suppressions.sh",
+    "lint": "oxlint --deny-warnings --report-unused-disable-directives-severity=error",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "npm run guardrails && npm run lint && npm run typecheck && npm run test"
+  }
+}

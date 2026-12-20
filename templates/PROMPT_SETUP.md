@@ -13,6 +13,7 @@ Work through these steps in order:
    - Python/FastAPI: use Ruff in `pyproject.toml` (enable E, F, I, B, UP, ANN, T20, BLE, ASYNC, PGH004, RUF100), mypy `strict = true`, and create `.importlinter` if the code is already split into api/services/repositories.
    - Next.js/TypeScript: tighten `eslint.config.mjs` (ban `any`, `@ts-ignore`, unused `eslint-disable`, `no-warning-comments` for hack/workaround, and `no-restricted-imports` to keep server/admin modules out of Client Components).
    - Vite/TypeScript: use oxlint with `.oxlintrc.json` (ESLint's `typescript-eslint` does not support TypeScript 7 yet) and enable the same bans, plus the `react` hooks rules and a `no-restricted-imports`/`no-restricted-properties` browser boundary for `src/`), and add a `vitest.config.ts` that merges `vite.config.ts`.
+   - Node.js/TypeScript: oxlint with `.oxlintrc.json` (same bans, plus `no-console`, `process.env` only in `src/config/`, and `no-restricted-imports` overrides that enforce routes -> services -> repositories), a strict `tsconfig.json`, and Vitest.
    - Flutter/Dart: tighten `analysis_options.yaml` (`strict-casts`, `strict-inference`, `strict-raw-types`, errors for `avoid_print` & `use_build_context_synchronously`, plus the rules `always_declare_return_types`, `prefer_const_constructors`, `cancel_subscriptions`).
 
 3. Important rules when fixing lint errors that show up in existing code:

@@ -10,6 +10,7 @@ Work is **not done** until all of the following are true:
    - Python/FastAPI: `make verify`
    - Next.js/TS: `npm run verify`
    - Vite/TS: `npm run verify`
+   - Node.js/TS: `npm run verify`
    - Flutter/Dart: `./verify.sh`
 2. User-visible changes have been tried in the running app, following the flows in `FEATURE_MAP.md`.
 3. The final summary includes the artifacts listed in `PR_CHECKLIST.md` (`verify` output, runtime logs/screenshots, flow diagrams when needed).
@@ -28,6 +29,7 @@ Never claim work is done, working, or "should work now" without completing the s
 - Python: `api` → `services` → `repositories` (one direction, checked by `lint-imports`).
 - Next.js: server/admin modules are imported only from Server Actions (`actions/`) or Route Handlers (`app/api/`).
 - Vite: `src/` runs in the browser: no Node APIs, no `**/server/**` imports, no `process.env` (use `import.meta.env.VITE_*`).
+- Node.js: `routes` → `services` → `repositories` (one direction, checked by oxlint); `process.env` is read only in `src/config/`.
 - Adjust this section to match your project structure.
 
 ## When Stuck

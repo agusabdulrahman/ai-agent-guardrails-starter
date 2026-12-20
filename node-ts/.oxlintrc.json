@@ -1,0 +1,76 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "node", "import", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "node": true
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      { "ts-expect-error": "allow-with-description", "ts-ignore": true, "ts-nocheck": true }
+    ],
+    "no-warning-comments": [
+      "error",
+      { "terms": ["todo", "fixme", "hack", "workaround"], "location": "start" }
+    ],
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "process",
+        "property": "env",
+        "message": "Read environment variables only in src/config/ and import the typed config from there."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/config/**/*.ts", "vitest.config.ts"],
+      "rules": {
+        "no-restricted-properties": "off"
+      }
+    },
+    {
+      "files": ["**/*.{test,spec}.ts", "scripts/**/*.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["src/services/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/routes/**", "**/routes"],
+                "message": "Layers go one way: routes -> services -> repositories. A service must not import a route."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/repositories/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/routes/**", "**/routes", "**/services/**", "**/services"],
+                "message": "Layers go one way: routes -> services -> repositories. A repository must not import a route or a service."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
