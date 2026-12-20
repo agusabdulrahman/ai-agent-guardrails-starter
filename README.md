@@ -29,6 +29,7 @@ ready to drop into **Python/FastAPI**, **Next.js/TypeScript**, and **Flutter/Dar
 [Stacks](#-supported-stacks) •
 [Goals](#-goals-and-how-this-repo-achieves-them) •
 [Quick Start](#-quick-start) •
+[AI Install](#-install-with-an-ai-coding-agent) •
 [Locking Config](#-locking-guardrail-configuration-codeowners--branch-protection) •
 [Contents](#-repository-contents)
 
@@ -66,7 +67,12 @@ All three share `scripts/check-suppressions.sh`, which rejects newly added `noqa
    git clone https://github.com/agusabdulrahman/ai-agent-guardrails-starter.git
    cd ai-agent-guardrails-starter
    ```
-2. **Copy into your project root** (or use `templates/PROMPT_SETUP.md` to have an AI coding agent install it without breaking existing features):
+2. **Copy into your project root.** The install script copies the files byte for byte and never overwrites a file you already have (it lists those as conflicts to merge by hand):
+   ```bash
+   bash scripts/install-guardrails.sh <python-fastapi|nextjs-ts|flutter-dart> /path/to/your-project --dry-run
+   bash scripts/install-guardrails.sh <python-fastapi|nextjs-ts|flutter-dart> /path/to/your-project
+   ```
+   It copies:
    - Everything in your stack's folder, **including** the hidden `.github/` folder (CI workflow + `CODEOWNERS`)
    - `scripts/check-suppressions.sh` → `scripts/`
    - `templates/AGENTS.md` → `AGENTS.md` (and/or `CLAUDE.md`)
@@ -82,6 +88,25 @@ All three share `scripts/check-suppressions.sh`, which rejects newly added `noqa
    - Flutter/Dart: `./verify.sh` (suppression check → pub get → format → analyze → test)
 
 > **Existing repo with lots of legacy errors?** `check-suppressions.sh` only checks lines *newly added* relative to `main`, so existing `noqa` comments do not block you. For legacy lint errors, follow the baseline strategy in step 3 of `PROMPT_SETUP.md`.
+
+## 🤖 Install with an AI Coding Agent
+
+Let the agent do the setup, without letting it make up the config. The agent **copies the templates verbatim** with `install-guardrails.sh`. It only adapts the per-project values (CODEOWNERS owner, `.importlinter` package, `FEATURE_MAP.md`), merges conflicts, and runs `verify` until it is green, without loosening any rule.
+
+**Claude Code (skill):** install this repo as a plugin, then ask for it in plain words:
+
+```text
+/plugin marketplace add agusabdulrahman/ai-agent-guardrails-starter
+/plugin install agent-guardrails@agent-guardrails
+```
+
+```text
+> Set up the agent guardrails in this project
+```
+
+The skill ([`skills/agent-guardrails/SKILL.md`](skills/agent-guardrails/SKILL.md)) detects the stack, previews with `--dry-run`, copies, resolves conflicts, drafts `FEATURE_MAP.md`, runs `verify`, and reports what is left for you (such as branch protection).
+
+**Other agents (Cursor, Copilot, Codex, OpenCode…):** clone this repo next to your project and paste the prompt from [`templates/PROMPT_SETUP.md`](templates/PROMPT_SETUP.md). Tell the agent to install the files with `scripts/install-guardrails.sh` instead of writing them itself.
 
 ## 🔒 Locking Guardrail Configuration (CODEOWNERS + Branch Protection)
 
@@ -106,7 +131,12 @@ ai-agent-guardrails-starter/
 ├── LICENSE                     # MIT License
 ├── .gitignore
 ├── .gitattributes              # Force LF for shell scripts & Makefiles
+├── .claude-plugin/             # plugin.json + marketplace.json (install as a Claude Code plugin)
+├── skills/
+│   └── agent-guardrails/
+│       └── SKILL.md            # Agent skill: copy templates verbatim, adapt, run verify
 ├── scripts/
+│   ├── install-guardrails.sh   # Copy a stack's templates into a project, never overwriting
 │   └── check-suppressions.sh   # Reject new `noqa`/`eslint-disable`/`@ts-ignore`/`// ignore:`
 ├── templates/
 │   ├── AGENTS.md               # Working rules & definition of "done" for agents

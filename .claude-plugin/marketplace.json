@@ -1,0 +1,11 @@
+{
+  "name": "agent-guardrails",
+  "owner": { "name": "agusabdulrahman" },
+  "plugins": [
+    {
+      "name": "agent-guardrails",
+      "source": "./",
+      "description": "Install AI-agent guardrails into your project by copying templates verbatim."
+    }
+  ]
+}

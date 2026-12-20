@@ -1,0 +1,8 @@
+{
+  "name": "agent-guardrails",
+  "description": "Install deterministic AI-agent guardrails (strict lint/type-check, check-suppressions, one verify command, AGENTS.md, FEATURE_MAP.md, CI) into Python/FastAPI, Next.js/TypeScript or Flutter/Dart projects by copying templates verbatim.",
+  "version": "1.0.0",
+  "author": { "name": "agusabdulrahman" },
+  "repository": "https://github.com/agusabdulrahman/ai-agent-guardrails-starter",
+  "license": "MIT"
+}
