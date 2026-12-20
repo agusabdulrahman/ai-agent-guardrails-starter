@@ -1,0 +1,10 @@
+[importlinter]
+root_package = app
+
+[importlinter:contract:layered_architecture]
+name = Enforce api -> services -> repositories layering
+type = layers
+layers =
+    app.api
+    app.services
+    app.repositories
