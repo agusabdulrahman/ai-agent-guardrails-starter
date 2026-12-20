@@ -1,6 +1,6 @@
 ---
 name: agent-guardrails
-description: Install the AI Agent Guardrails Starter into the current project (Python/FastAPI, Next.js/TypeScript or Flutter/Dart) by copying its template files verbatim, never generating them. Use when the user asks to add or set up guardrails, a single verify command, strict lint/type-check config, check-suppressions, AGENTS.md, FEATURE_MAP.md, CODEOWNERS or a verify CI workflow for a project.
+description: Install the AI Agent Guardrails Starter into the current project (Python/FastAPI, Next.js/TypeScript, Vite/TypeScript with Vitest or Flutter/Dart) by copying its template files verbatim, never generating them. Use when the user asks to add or set up guardrails, a single verify command, strict lint/type-check config, check-suppressions, AGENTS.md, FEATURE_MAP.md, CODEOWNERS or a verify CI workflow for a project.
 ---
 
 # Install AI Agent Guardrails
@@ -22,16 +22,18 @@ The guardrails are only worth something because they are exactly the same in eve
   - `.importlinter`: set `root_package` and the layer module paths to the project's package.
   - `FEATURE_MAP.md`: fill in the project's features (step 6).
   - `AGENTS.md`: fill in the "Architecture Boundaries" section for this project.
+  - `tsconfig.node.json` (Vite): add `vitest.config.ts` to `include`.
   - CI workflow: the runtime version (Python/Node/Flutter) and the working directory, only if
     the project needs a different one.
 - **Never loosen a rule** to make `verify` pass: no removed lint rules, no lowered strictness,
-  no `noqa`/`eslint-disable`/`@ts-ignore`/`// ignore:`. Fix the code or use a baseline (step 5).
+  no `noqa`/`eslint-disable`/`oxlint-disable`/`@ts-ignore`/`// ignore:`. Fix the code or use a baseline (step 5).
 
 ## Steps
 
 1. **Detect the stack** at the project root (in a monorepo, per app folder):
    - `pyproject.toml` / `requirements.txt` with FastAPI → `python-fastapi`
    - `package.json` with `next` → `nextjs-ts`
+   - `package.json` with `vite` (and no `next`) → `vite-ts`
    - `pubspec.yaml` with `flutter` → `flutter-dart`
    - Anything else: tell the user this starter has no template for it and stop.
    If it is unclear, ask the user which stack and which folder.
@@ -51,8 +53,9 @@ The guardrails are only worth something because they are exactly the same in eve
 4. **Resolve what the script reported:**
    - Each `CONFLICT`: merge as described in "The one rule". Typical cases: an existing
      `pyproject.toml` (merge in the `[tool.ruff*]` and `[tool.mypy*]` tables), an existing
-     `eslint.config.mjs`, an existing `AGENTS.md`/`CLAUDE.md` (append the starter's sections).
-   - Next.js: merge the `scripts` from `package.json.snippet` into `package.json`.
+     `eslint.config.mjs` or `.oxlintrc.json` (Vite templates ship one), an existing `AGENTS.md`/`CLAUDE.md` (append the starter's sections).
+   - Next.js / Vite: merge the `scripts` from `package.json.snippet` into `package.json`.
+   - Vite: add `vitest.config.ts` to the `include` list of `tsconfig.node.json`.
    - Ask the user for the CODEOWNERS owner; do not guess it.
    - Install the dev dependencies listed in the starter's README for this stack.
 

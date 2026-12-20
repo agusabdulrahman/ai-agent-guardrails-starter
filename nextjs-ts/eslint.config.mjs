@@ -9,12 +9,12 @@ export default [
   // Rules for all files.
   {
     linterOptions: {
-      // An `eslint-disable` that is no longer needed is an error.
+      // A disable directive that is no longer needed is an error.
       reportUnusedDisableDirectives: "error",
     },
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
-      // Ban @ts-ignore / @ts-nocheck; @ts-expect-error must include a reason.
+      // Ban ts-ignore / ts-nocheck comments; ts-expect-error must include a reason.
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": "allow-with-description", "ts-ignore": true, "ts-nocheck": true },

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy the guardrail templates for one stack into a target project, byte for byte.
 #
-# Usage: scripts/install-guardrails.sh <python-fastapi|nextjs-ts|flutter-dart> [target-dir] [--dry-run]
+# Usage: scripts/install-guardrails.sh <python-fastapi|nextjs-ts|vite-ts|flutter-dart> [target-dir] [--dry-run]
 #
 # - Files are copied exactly as they are in this repo: nothing is generated or rewritten.
 # - A file that already exists in the target is NEVER overwritten. It is reported as
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 <python-fastapi|nextjs-ts|flutter-dart> [target-dir] [--dry-run]" >&2
+  echo "Usage: $0 <python-fastapi|nextjs-ts|vite-ts|flutter-dart> [target-dir] [--dry-run]" >&2
   exit 2
 }
 
@@ -24,7 +24,7 @@ for arg in "$@"; do
 done
 
 case "$stack" in
-  python-fastapi|nextjs-ts|flutter-dart) ;;
+  python-fastapi|nextjs-ts|vite-ts|flutter-dart) ;;
   *) usage ;;
 esac
 
@@ -69,6 +69,7 @@ copy "templates/PR_CHECKLIST.md" ".github/pull_request_template.md"
 # 3. Values that must be set per project (the only edits allowed to the copies).
 case "$stack" in
   python-fastapi) manual+=("Set root_package in .importlinter if your package is not 'app'") ;;
+  vite-ts) manual+=("Add vitest.config.ts to the \"include\" list in tsconfig.node.json") ;;
 esac
 manual+=("Replace @repo-owner in .github/CODEOWNERS with your GitHub username or team")
 manual+=("Fill in FEATURE_MAP.md with this project's features")

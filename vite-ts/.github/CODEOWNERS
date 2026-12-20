@@ -1,0 +1,14 @@
+# Changes to guardrail files require review from the repo owner.
+# Replace @repo-owner with your GitHub username or team (e.g. @org/platform-team).
+# Only enforced when branch protection "Require review from Code Owners" is enabled (see README).
+
+/.oxlintrc.json            @repo-owner
+/vite.config.ts            @repo-owner
+/vitest.config.ts          @repo-owner
+/tsconfig*.json            @repo-owner
+# package.json holds the `verify` script; remove this line if reviewing every dependency change is too strict.
+/package.json              @repo-owner
+/scripts/                  @repo-owner
+/.github/                  @repo-owner
+/AGENTS.md                 @repo-owner
+/CLAUDE.md                 @repo-owner

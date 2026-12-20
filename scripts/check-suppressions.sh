@@ -5,7 +5,7 @@
 # Comparison base: $GUARDRAIL_BASE, or the merge-base with origin/main / origin/master / main / master.
 set -euo pipefail
 
-PATTERN='#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|#[[:space:]]*pyright:[[:space:]]*ignore|eslint-disable|@ts-ignore|@ts-nocheck|//[[:space:]]*ignore(_for_file)?:'
+PATTERN='#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore|#[[:space:]]*pyright:[[:space:]]*ignore|eslint-disable|oxlint-disable|@ts-ignore|@ts-nocheck|//[[:space:]]*ignore(_for_file)?:'
 EXCLUDES=(':(exclude)*.md' ':(exclude)**/check-suppressions.sh')
 
 base="${GUARDRAIL_BASE:-}"
